@@ -100,7 +100,50 @@ Claude opened the pages, drafted the tables and positions, and recorded what it 
 
 ## 2. Plan
 
-Not started. Due November 17.
+Assignment: [docs/assignments/review-2-plan.md](docs/assignments/review-2-plan.md). Decisions made one at a time with an AI coach (Claude); each entry says whose idea it was.
+
+### Carried forward from Research
+
+- **Shopper:** Position A, driven New Jersey students who volunteer and want to look good to colleges or employers.
+- **Look:** design B, postmodern, after Martine Bedin's _Super_ lamp (see [hero comparison](docs/explorations/hero-comparison.md)).
+- **Persuasion:** unity ("From Jersey, for Jersey") and reciprocity ("First shift? Do this.").
+
+### Decisions
+
+1. **What buying the shirt does** (from [issue #6](https://github.com/Timothy-Bailey4-10/is117-t-shirt-assignment/issues/6)): option A, "the shirt is the point". It marks you as part of the crew, and no donation is claimed. Learner's reason: a proceeds pledge "would be a good way of following the method of persuasion that is liking but that would be a little dishonest. We should only ethically persuade the audience." (AI offered A and B.)
+2. **More product information** (issue #6): a size chart beside the size buttons, with chest measurements labeled as demo numbers, borrowed from Fresh Clean Tees. Learner's reason: "more clarity on what someone is getting makes them more likely to follow through on the purchase." Fabric stays unnamed, because the product is pretend. (AI offered a facts box or a size chart.)
+3. **The two designs to compare:** where the size chart appears. Version 1 always shows the chart beside the sizes; version 2 hides it behind a "Size guide" button. Everything else stays the same. Learner's hypothesis: an always-visible chart may add "cognitive load", "confuse the customer" and make the design less clean; "if I'm wrong, then I will learn more about shopper behavior." (AI offered checkout placement or chart placement.)
+4. **Tools:** keep plain HTML, CSS and JavaScript, with browser storage for orders on GitHub Pages and a small Node server saving orders to SQLite locally. Learner's reason: "it already works and less risk before the deadline." (AI offered this or switching to React.)
+
+### User stories
+
+AI-drafted; the learner reviewed them and kept all five. Learner's priority: story 1 "matters the most since the shirt has to actually fit the customer and it's one of the first steps in customer retention", then story 4, so the customer can "be sure that a shirt is coming."
+
+| #   | Story                                                                                                             | How we'll tell it works                                                                                                                                                                                                                                                                          |
+| --- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | As a student volunteer, I want to see each size's chest width, so that I pick a shirt that fits.                  | The chart shows (version 1) or opens with the "Size guide" button, including by keyboard (version 2). Numbers are labeled "demo". A classmate picks a size without help.                                                                                                                         |
+| 2   | As a shopper, I want a clear message when I add a shirt or forget a size, so that I know my bag is right.         | No size: an error appears and the bag stays at 0. Size M: "Size M added" and the bag shows 1. These browser tests already exist.                                                                                                                                                                 |
+| 3   | As a shopper, I want my bag to show sizes, quantities and the total, so that I know what I'll pay.                | 2 shirts at $28 shows $56. An empty bag can't check out.                                                                                                                                                                                                                                         |
+| 4   | As a shopper, I want to place a demo order with my name and email, so that I get a confirmation I can find again. | A blank or invalid email shows an error and no order. A valid order shows a reference like JG-0001 and the total. JavaScript saves the order in the browser (localStorage), so after reloading, "Your last order: JG-0001, $56" is still there. Locally, SQLite keeps it after a server restart. |
+| 5   | As a student deciding whether to buy, I want to know what buying the shirt does, so that I'm not misled.          | The page says plainly that no donation is claimed. A classmate can explain it back.                                                                                                                                                                                                              |
+
+### React documentary idea
+
+Learner, partway through the documentary: "the algorithm that refreshes every time an action takes place is interesting. When it was first brought up, it sounded like it would be a slow process." Connection to this site (after an AI hint that the bag count, "Size added" message and bag list are each updated by hand in `shop.js`): if the bag were React state, "it would be easier to code up shop.js to accommodate any changes that the site needs, including common changes that would happen to the site." AI note: in React, the page is described once from the bag state, and React updates only the parts that changed.
+
+### Checks plan
+
+- **Keyboard:** using only Tab, arrow keys and Enter, pick a size, open the size guide, add to bag, fill in checkout and place the order, with the focus outline visible the whole time.
+- **Phone:** at a 390px-wide phone view, the size chart fits with no sideways scrolling, and the checkout form fields are easy to tap.
+- **Private data:** the demo checkout asks only for a name and email, with no card fields, and says "use made-up details." Orders stay in the browser or a local SQLite file. That file is listed in `.gitignore`, so no orders are pushed to GitHub.
+- **What to measure:** learner's choice: "how many people visit and how many people check out", compared to see how many visitors finish (conversion rate). Tool: Google Analytics (learner's choice over Plausible, because it's "free and common"). Because it tracks visitors, the privacy plan needs a cookie notice before it's added.
+
+(Keyboard, phone and privacy checks were drafted by AI; the measurement idea is the learner's.)
+
+### Peer feedback
+
+- **[Issue #6](https://github.com/Timothy-Bailey4-10/is117-t-shirt-assignment/issues/6) (partner, Nov 10):** two suggestions. (1) Explain how buying helps the cause: **fix**, by saying plainly on the page that no donation is claimed (decision 1, story 5). (2) Add product information such as material: **partly fix** with a demo size chart (decision 2, story 1); **decline** naming a fabric, because the product is pretend and a made-up material would be dishonest. The issue stays open until the change is built and the reviewer retries it.
+- **Story check with a classmate:** not done yet. A classmate explains one story and how they'd test it; their feedback and the resulting plan change go here.
 
 ## 3. Build
 
